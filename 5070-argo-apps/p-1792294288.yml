@@ -7,7 +7,7 @@ spec:
   project: default
   revisionHistoryLimit: 10
   source:
-    path: tuana9a/vn/hanoi/121-anor-londo-cluster/24-security/kubearmor-config
+    path: tuana9a/vn/hanoi/121-anor-londo-cluster/security/kubearmor-config
     repoURL: https://github.com/tuana9a/platform.git
     targetRevision: main
   destination:
