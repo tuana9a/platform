@@ -28,7 +28,7 @@ kind: Deployment
 metadata:
   name: t9stbot
 spec:
-  replicas: 1
+  replicas: 0
   selector:
     matchLabels:
       app: t9stbot
