@@ -70,7 +70,7 @@ resource "terraform_data" "setup03" {
 }
 
 resource "terraform_data" "apt_update_upgrade" {
-  triggers_replace = 1
+  triggers_replace = 2
 
   connection {
     host        = local.host
