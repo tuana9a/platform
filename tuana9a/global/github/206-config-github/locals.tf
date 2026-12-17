@@ -69,6 +69,14 @@ locals {
       delete_branch_on_merge = false
       vulnerability_alerts   = false
     }
+    Cinema = {
+      default_branch         = "main"
+      visibility             = "public"
+      auto_init              = false
+      allow_merge_commit     = true
+      delete_branch_on_merge = false
+      vulnerability_alerts   = false
+    }
     kp = {
       _has_secrets           = true
       default_branch         = "main"
