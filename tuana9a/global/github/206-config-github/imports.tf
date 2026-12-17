@@ -13,6 +13,16 @@
 #   id = "docker-images"
 # }
 
+import {
+  to = module.repo["Cinema"].github_repository.this
+  id = "Cinema"
+}
+
+import {
+  to = module.repo["Cinema"].github_branch_default.this[0]
+  id = "Cinema"
+}
+
 # import {
 #   to = module.repo["kp"].github_repository.this
 #   id = "kp"
