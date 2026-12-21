@@ -2,10 +2,21 @@ resource "google_service_account" "terraform_service_usage_admin" {
   account_id = "terraform-service-usage-admin"
 }
 
-resource "google_project_iam_member" "terraform_service_usage_admin_1" {
+moved {
+  from = google_project_iam_member.terraform_service_usage_admin_1
+  to   = google_project_iam_member.terraform_service_usage_admin["0"]
+}
+
+resource "google_project_iam_member" "terraform_service_usage_admin" {
   project = "tuana9a"
-  role    = "roles/serviceusage.serviceUsageAdmin"
-  member  = "serviceAccount:${google_service_account.terraform_service_usage_admin.email}"
+
+  for_each = { for i, v in [
+    "roles/serviceusage.serviceUsageAdmin",
+    "roles/browser",
+  ] : i => v }
+
+  role   = each.value
+  member = "serviceAccount:${google_service_account.terraform_service_usage_admin.email}"
 }
 
 resource "google_service_account_iam_member" "terraform_service_usage_admin_user" {
