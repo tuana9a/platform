@@ -1,0 +1,20 @@
+name: 001-gcp-enable-services
+'on':
+  workflow_dispatch: {}
+  push:
+    paths:
+    - 001-gcp-enable-services/*
+    - .github/workflows/001-gcp-enable-services-tfaa.yml
+    branches:
+    - main
+jobs:
+  main:
+    permissions:
+      contents: read
+      id-token: write
+    uses: ./.github/workflows/tfaa.yml
+    with:
+      runs-on: self-hosted-0
+      WORKING_DIR: 001-gcp-enable-services
+      login-vault: in-cluster-sa
+    secrets: inherit

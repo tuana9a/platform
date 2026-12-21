@@ -2,6 +2,8 @@ terraform {
   backend "gcs" {
     bucket = "terraform-tuana9a"
     prefix = "1797605452"
+
+    impersonate_service_account = "terraform-state-editor@tuana9a.iam.gserviceaccount.com"
   }
   required_providers {
     google = {
@@ -15,4 +17,6 @@ provider "google" {
   project = "tuana9a"
   region  = "asia-southeast1"
   zone    = "asia-southeast1-b"
+
+  impersonate_service_account = "terraform-service-usage-admin@tuana9a.iam.gserviceaccount.com"
 }
