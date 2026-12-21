@@ -1,10 +1,10 @@
-name: 001-gcp-enable-services
+name: tuana9a/global/gcp/001-gcp-enable-services
 'on':
   workflow_dispatch: {}
   push:
     paths:
-    - 001-gcp-enable-services/*
-    - .github/workflows/001-gcp-enable-services-tfaa.yml
+    - tuana9a/global/gcp/001-gcp-enable-services/*
+    - .github/workflows/1797605452-tfaa.yml
     branches:
     - main
 jobs:
@@ -15,6 +15,6 @@ jobs:
     uses: ./.github/workflows/tfaa.yml
     with:
       runs-on: self-hosted-0
-      WORKING_DIR: 001-gcp-enable-services
+      WORKING_DIR: tuana9a/global/gcp/001-gcp-enable-services
       login-vault: in-cluster-sa
     secrets: inherit
