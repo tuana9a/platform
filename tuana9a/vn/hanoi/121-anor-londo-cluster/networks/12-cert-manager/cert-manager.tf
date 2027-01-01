@@ -20,7 +20,7 @@ resource "helm_release" "cert_manager" {
 
   repository = "https://charts.jetstack.io"
   chart      = "cert-manager"
-  version    = "v1.21.1"
+  version    = "v1.21.4"
 
   values = [file("./values.yaml")]
 }

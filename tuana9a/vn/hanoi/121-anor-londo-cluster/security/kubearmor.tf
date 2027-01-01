@@ -12,5 +12,5 @@ resource "helm_release" "kubearmor_operator" {
 
   create_namespace = false
 
-  version = "1.7.6"
+  version = "1.7.8"
 }
