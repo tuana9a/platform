@@ -26,7 +26,7 @@ resource "random_password" "vm_password" {
 resource "proxmox_virtual_environment_vm" "servers" {
   for_each = local.servers
 
-  started = lookup(each.value, "started", false)
+  started = lookup(each.value, "started", true)
 
   node_name = "engineer"
   vm_id     = each.value.vmid
